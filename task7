@@ -1,0 +1,11 @@
+Do not ask any questions. Just do the work.
+
+LOOP:
+  IF work.task EXISTS:
+    mv work.task work.lock
+    parse work.lock
+    exec instructions
+    log >> work.lock
+    mv work.lock work.done
+  ELSE:
+    sleep 5

@@ -1,0 +1,27 @@
+I want this instruction to be executed by Agent. I do not want to build any kind of script or program, but having Agent executing it.
+
+Task: Work File Processor
+
+Main Loop:
+  Step 1: Check for work.task file
+  
+  Branch:
+    Condition: file exists
+    Then:
+      - Action: Rename work.task → work.lock
+      - Action: Parse instructions from work.lock
+      - Action: Execute each instruction
+      - Action: Write execution log to work.lock (append mode)
+      - Action: Rename work.lock → work.done
+      - Action: Continue to Step 1
+    
+    Else:
+      - Action: Sleep 5 seconds
+      - Action: Continue to Step 1
+
+  IMPORTANT:
+  - YOU (Agent) must execute the actual instructions, not a bash script
+  - Never stop the loop
+  - Never ask for confirmation, just execute
+  - Never wrote any bash script to execute Main loop, just execute the instructions as Agent parsing it as in interactive mode
+  

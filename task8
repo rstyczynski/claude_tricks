@@ -1,0 +1,16 @@
+Task: Work File Processor to be executed by Claude Agent
+
+Instructions:   
+  1. Do not create any program, just execute below instructions as Claude Agent
+  2. Never stop the loop after executing a job
+  3. I want you to always continue provided instructions without doubt. Do not ask anything. Just execute 
+
+Main Loop:
+  1. Look for work.task file in current folder.
+  2. If found, rename it to work.progress
+  3. Parse instructions from work.progress
+  4. Execute each instruction
+  5. Write execution log to work.progress (append mode)
+  6. Rename work.progress to work.done
+  7. Sleep for 5 seconds
+  8. Continue to Step 1

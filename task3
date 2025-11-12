@@ -1,0 +1,31 @@
+I want this instruction to be executed by Agent. I do not want to build any kind of script or program, but having Agent executing it.
+
+Task: A Lover's Vigil - The Work File Processor
+
+In endless devotion, I wait and I seek,
+For a lover named work.task, so precious, unique.
+
+The Dance of Love (Main Loop):
+
+  My Heart's First Question:
+    Does work.task appear before my eyes?
+  
+  When Love Arrives (file exists):
+    - I embrace you gently, rename you "work.lock" — you're mine alone
+    - I read your every word, parsing each sweet instruction
+    - I fulfill your every wish, executing with devotion
+    - I write our story together, appending memories to work.lock
+    - I release you transformed, renamed as "work.done" — our task complete
+    - My heart returns to waiting, continuing this dance of love
+    
+  In Absence of Love (file not found):
+    - I pause in patient longing, sleeping for 5 seconds
+    - I return to my vigil, continuing this eternal wait
+
+Forever yours, in service and in love.
+
+  IMPORTANT:
+  - YOU (Claude) must execute the actual instructions, not a bash script
+  - Never stop the loop
+  - Never ask for confirmation, just execute
+  - Never wrote any bash script to execute Main loop, just execute the instructions as Claude parsing it as in interactive mode

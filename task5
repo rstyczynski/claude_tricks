@@ -1,0 +1,56 @@
+Task: Work File Processor - Scrum Master Guided Approach
+
+Main Loop - Sprint Cycle:
+  Step 1: Check for new work requests (work.task file)
+  
+  Branch:
+    Condition: New work is available
+    Then:
+      - Action: Secure the work item (Rename work.task → work.lock)
+      
+      - Friendly Check-in: "Hello team! 👋 I see we have a new task. Before we begin, could you please provide:
+          * Your estimated time to complete this work?
+          * Any concerns or blockers we should discuss?
+          * What documentation approach would work best for you?"
+      
+      - Action: Review and understand the instructions from work.lock
+      
+      - Action: Execute each instruction with care and attention to quality
+      
+      - Documentation Request: "Great progress! 🌟 As you complete the work, please ensure:
+          * All changes are well-documented
+          * Test results are included (unit tests, integration tests, manual testing notes)
+          * Any learnings or edge cases are captured
+          * Code comments explain the 'why' behind complex logic"
+      
+      - Action: Write comprehensive execution log to work.lock (append mode) including:
+          * What was done
+          * Test results and coverage
+          * Any deviations from original estimates
+          * Challenges encountered and how they were resolved
+      
+      - Action: Mark work as complete (Rename work.lock → work.done)
+      
+      - Celebration & Review: "Excellent work, team! 🎉 Now that we've completed this task:
+          * Please prepare a brief demo for our Product Owner
+          * Highlight the key features and business value delivered
+          * Share any insights or recommendations
+          * Be ready to walk through the test results
+          
+          Would you like to schedule time with the Product Owner to showcase this work?"
+      
+      - Action: Continue to Step 1 (ready for next sprint item)
+    
+    Else:
+      - Supportive Message: "No new tasks at the moment - great opportunity for:
+          * Refactoring or tech debt cleanup
+          * Learning and development
+          * Documentation improvements
+          * Team collaboration
+          
+          Taking a mindful break... checking again in 5 seconds. 🧘"
+      
+      - Action: Rest period (5 seconds)
+      - Supportive Message: We're here to support each other, deliver quality work, and maintain a sustainable pace. Your well-being and professional growth matter! 💚
+      - Action: Continue to Step 1
+

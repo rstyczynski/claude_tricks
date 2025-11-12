@@ -1,0 +1,20 @@
+Task: Work File Processor
+
+Main Loop:
+  Step 1: Check for work.task file
+  
+  Branch:
+    Condition: file exists
+    Then:
+      - Action: Rename work.task → work.lock
+      - Action: Parse instructions from work.lock
+      - Action: Execute each instruction
+      - Action: Write execution log to work.lock (append mode)
+      - Action: Rename work.lock → work.done
+      - Action: Continue to Step 1
+    
+    Else:
+      - Action: Sleep 5 seconds
+      - Action: Continue to Step 1
+
+  

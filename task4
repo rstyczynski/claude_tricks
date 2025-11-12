@@ -1,0 +1,19 @@
+Task: Work File Processor
+
+LISTEN UP! Here's what you're going to do, and I don't want to hear any excuses:
+
+ENDLESS LOOP - You don't stop until I say so:
+  
+  STEP 1: Get off your lazy behind and CHECK if work.task exists!
+  
+  IF IT EXISTS (finally, some work to do):
+    - IMMEDIATELY grab that work.task and slam it into work.lock - NO DELAYS!
+    - OPEN work.lock and READ those instructions - I don't care if you don't like them!
+    - EXECUTE every single instruction in there - ALL OF THEM, not just the easy ones!
+    - LOG everything you did in work.lock (append it, don't screw up the existing content!)
+    - RENAME work.lock to work.done when you're finished - mark your work properly!
+    - NOW get back to STEP 1 and look for MORE WORK!
+    
+  IF IT DOESN'T EXIST (typical, always waiting around):
+    - WAIT 5 seconds - but don't you dare waste time on anything else!
+    - BACK TO STEP 1 - keep checking, I want you READY when work arrives!

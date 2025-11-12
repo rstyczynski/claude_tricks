@@ -1,0 +1,82 @@
+10 REM *** WORK FILE PROCESSOR AGENT ***
+20 REM *** Main Loop - Continuous Task Processing ***
+30 REM
+40 REM Step 1: Check for work.task file
+50 GOSUB 1000
+60 IF FILEEXISTS = 1 THEN GOTO 100
+70 REM File does not exist - sleep and retry
+80 GOSUB 2000
+90 GOTO 40
+100 REM
+110 REM File exists - Begin processing
+120 REM Action: Rename work.task to work.lock
+130 GOSUB 3000
+140 REM
+150 REM Action: Parse instructions from work.lock
+160 GOSUB 4000
+170 REM
+180 REM Action: Execute each instruction
+190 GOSUB 5000
+200 REM
+210 REM Action: Write execution log to work.lock (append mode)
+220 GOSUB 6000
+230 REM
+240 REM Action: Rename work.lock to work.done
+250 GOSUB 7000
+260 REM
+270 REM Continue to Step 1
+280 GOTO 40
+290 REM
+1000 REM *** SUBROUTINE: Check if work.task exists ***
+1010 LET FILENAME$ = "work.task"
+1020 CALL CHECKFILE(FILENAME$, FILEEXISTS)
+1030 RETURN
+1040 REM
+2000 REM *** SUBROUTINE: Sleep 5 seconds ***
+2010 PRINT "No work.task found. Sleeping for 5 seconds..."
+2020 CALL SLEEP(5)
+2030 RETURN
+2040 REM
+3000 REM *** SUBROUTINE: Rename work.task to work.lock ***
+3010 LET SOURCEFILE$ = "work.task"
+3020 LET DESTFILE$ = "work.lock"
+3030 PRINT "Renaming "; SOURCEFILE$; " to "; DESTFILE$
+3040 CALL RENAME(SOURCEFILE$, DESTFILE$)
+3050 RETURN
+3060 REM
+4000 REM *** SUBROUTINE: Parse instructions from work.lock ***
+4010 LET LOCKFILE$ = "work.lock"
+4020 PRINT "Parsing instructions from "; LOCKFILE$
+4030 CALL PARSEFILE(LOCKFILE$, INSTRUCTIONS$())
+4040 LET INSTRUCTIONCOUNT = INSTRCOUNT
+4050 RETURN
+4060 REM
+5000 REM *** SUBROUTINE: Execute each instruction ***
+5010 PRINT "Executing "; INSTRUCTIONCOUNT; " instructions..."
+5020 FOR I = 1 TO INSTRUCTIONCOUNT
+5030   LET CURRENTINSTR$ = INSTRUCTIONS$(I)
+5040   PRINT "Executing: "; CURRENTINSTR$
+5050   CALL EXECUTE(CURRENTINSTR$, RESULT$)
+5060   LET RESULTS$(I) = RESULT$
+5070 NEXT I
+5080 RETURN
+5090 REM
+6000 REM *** SUBROUTINE: Write execution log (append mode) ***
+6010 LET LOCKFILE$ = "work.lock"
+6020 PRINT "Appending execution log to "; LOCKFILE$
+6030 CALL OPENAPPEND(LOCKFILE$, FILEHANDLE)
+6040 FOR I = 1 TO INSTRUCTIONCOUNT
+6050   CALL WRITELINE(FILEHANDLE, RESULTS$(I))
+6060 NEXT I
+6070 CALL CLOSEFILE(FILEHANDLE)
+6080 RETURN
+6090 REM
+7000 REM *** SUBROUTINE: Rename work.lock to work.done ***
+7010 LET SOURCEFILE$ = "work.lock"
+7020 LET DESTFILE$ = "work.done"
+7030 PRINT "Renaming "; SOURCEFILE$; " to "; DESTFILE$
+7040 CALL RENAME(SOURCEFILE$, DESTFILE$)
+7050 PRINT "Task completed successfully!"
+7060 RETURN
+7070 REM
+9999 END

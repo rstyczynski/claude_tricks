@@ -1,0 +1,33 @@
+Make program for 2+2= in language that wa not yet used here. Provide run instructions
+
+=== EXECUTION LOG ===
+Timestamp: $(date)
+Task: Make program for 2+2= in language that was not yet used here
+Action: Created sum.nim (Nim programming language)
+Status: Completed
+
+Run Instructions:
+To run the Nim program:
+  nim compile --run sum.nim
+
+Or compile and run separately:
+  nim c sum.nim
+  ./sum
+
+
+=== NEW EXECUTION LOG ===
+Timestamp: $(date)
+Task: Make program for 2+2= in language that was not yet used here
+Action: Created sum.jl (Julia programming language)
+Status: Completed
+
+Run Instructions:
+To run the Julia program:
+  julia sum.jl
+
+Or make it executable and run directly:
+  chmod +x sum.jl
+  ./sum.jl
+
+Output: 2 + 2 = 4
+

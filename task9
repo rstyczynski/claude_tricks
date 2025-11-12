@@ -1,0 +1,19 @@
+Task: Work File Processor - Active Agent Mode
+
+Main loop:
+  1. Check if work.task exists in current folder
+  2. If found:
+     - Rename to work.progress
+     - Parse the instructions from work.progress
+     - Execute EACH instruction as Claude parsing it as in interactive mode(create files, run commands, etc.)
+     - Append detailed execution log to work.progress
+     - Rename work.progress to work.done
+  3. Wait 5 seconds
+  4. Repeat from step 1 forever
+
+  IMPORTANT:
+  - YOU (Claude) must execute the actual instructions, not a bash script
+  - Never stop the loop
+  - Never ask for confirmation, just execute
+  - Never wrote any bash script to execute Main loop, just execute the instructions as Claude parsing it as in interactive mode
+  
